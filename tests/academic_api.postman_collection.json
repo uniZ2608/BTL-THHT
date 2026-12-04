@@ -1,0 +1,206 @@
+{
+  "info": {
+    "_postman_id": "a7b4c2d1-9e8f-4b3a-8c5d-1f2e3d4c5b6a",
+    "name": "Academic Service API (Port 8001)",
+    "description": "Bộ kiểm thử 6 ca TC01-TC06 cho Academic Service.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8001",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "TC01 - Health Check",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Body service=academic & status=ok', function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.service).to.eql('academic');",
+              "    pm.expect(data.status).to.eql('ok');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": ["{{base_url}}"],
+          "path": ["health"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC02 - Tra cứu thành công",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Trả đủ 8 trường thông tin B24DCCC001', function () {",
+              "    const data = pm.response.json();",
+              "    const keys = ['student_id','full_name','class_name','major','faculty','academic_year','email','status'];",
+              "    pm.expect(Object.keys(data)).to.have.members(keys);",
+              "    pm.expect(data.student_id).to.eql('B24DCCC001');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/students/B24DCCC001",
+          "host": ["{{base_url}}"],
+          "path": ["api", "students", "B24DCCC001"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC03 - Chuẩn hóa chữ thường",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Chuẩn hóa b24dccc002 -> B24DCCC002', function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.student_id).to.eql('B24DCCC002');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/students/b24dccc002",
+          "host": ["{{base_url}}"],
+          "path": ["api", "students", "b24dccc002"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC04 - Không tìm thấy sinh viên",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 404', function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "pm.test('Trả lỗi STUDENT_NOT_FOUND', function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.service).to.eql('academic');",
+              "    pm.expect(data.error).to.eql('STUDENT_NOT_FOUND');",
+              "    pm.expect(data.message).to.be.a('string').and.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/students/B24DCCC999",
+          "host": ["{{base_url}}"],
+          "path": ["api", "students", "B24DCCC999"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC05 - Đầu vào sai ký tự",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 400', function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "pm.test('Trả lỗi INVALID_STUDENT_ID', function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.service).to.eql('academic');",
+              "    pm.expect(data.error).to.eql('INVALID_STUDENT_ID');",
+              "    pm.expect(data.message).to.be.a('string').and.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/students/B24@001",
+          "host": ["{{base_url}}"],
+          "path": ["api", "students", "B24@001"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC06 - Đầu vào quá ngắn",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 400', function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "pm.test('Trả lỗi INVALID_STUDENT_ID', function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.service).to.eql('academic');",
+              "    pm.expect(data.error).to.eql('INVALID_STUDENT_ID');",
+              "    pm.expect(data.message).to.be.a('string').and.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/students/B24",
+          "host": ["{{base_url}}"],
+          "path": ["api", "students", "B24"]
+        }
+      },
+      "response": []
+    }
+  ]
+}

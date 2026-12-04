@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cổng thông tin sinh viên</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">SV</span>
+        <div>
+          <h1 class="brand-title">Cổng Thông Tin Sinh Viên</h1>
+          <p class="brand-desc">Tra cứu hồ sơ học vụ và công nợ học phí</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <section class="panel search-panel">
+      <form id="search-form" class="search-form" novalidate>
+        <label for="student-id-input" class="field-label">Mã sinh viên</label>
+        <div class="search-row">
+          <input
+            type="text"
+            id="student-id-input"
+            name="student_id"
+            class="search-input"
+            placeholder="Nhập mã sinh viên, ví dụ: B24DCCC001"
+            autocomplete="off"
+          />
+          <button type="submit" id="search-btn" class="btn-primary">Tra cứu</button>
+        </div>
+        <p class="field-hint">
+          Định dạng: 4–15 ký tự chữ và số (không phân biệt hoa/thường). Mã mẫu:
+          <code>B24DCCC001</code> – <code>B24DCCC005</code>.
+        </p>
+      </form>
+    </section>
+
+    <section class="status-stack" aria-live="polite">
+      <div id="loading-box" class="notice notice-loading hidden" role="status">
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Đang tải thông tin sinh viên và học phí...</span>
+      </div>
+
+      <div id="error-box" class="notice notice-error hidden" role="alert">
+        <strong class="notice-title">Không thể tra cứu</strong>
+        <p id="error-message" class="notice-body">Đã xảy ra lỗi khi tra cứu dữ liệu.</p>
+      </div>
+
+      <div id="empty-box" class="notice notice-empty">
+        <strong class="notice-title">Nhập mã sinh viên để bắt đầu</strong>
+        <p class="notice-body">
+          Hệ thống sẽ đồng thời tra cứu thông tin học vụ và công nợ học phí theo mã sinh viên bạn nhập.
+        </p>
+      </div>
+    </section>
+
+    <section id="result-section" class="result-grid hidden">
+      <article id="student-card" class="panel card-student">
+        <div class="card-head">
+          <h2 class="card-title">Thông tin sinh viên</h2>
+          <span id="st-status" class="status-badge">—</span>
+        </div>
+
+        <div class="student-banner">
+          <span id="st-id" class="student-code">—</span>
+          <h3 id="st-name" class="student-name">—</h3>
+        </div>
+
+        <dl class="meta-list">
+          <div class="meta-item">
+            <dt>Lớp</dt>
+            <dd id="st-class">—</dd>
+          </div>
+          <div class="meta-item">
+            <dt>Ngành</dt>
+            <dd id="st-major">—</dd>
+          </div>
+          <div class="meta-item">
+            <dt>Khoa</dt>
+            <dd id="st-faculty">—</dd>
+          </div>
+          <div class="meta-item">
+            <dt>Khóa học</dt>
+            <dd id="st-year">—</dd>
+          </div>
+          <div class="meta-item">
+            <dt>Email</dt>
+            <dd id="st-email" class="break-all">—</dd>
+          </div>
+        </dl>
+      </article>
+
+      <article id="finance-card" class="panel card-finance">
+        <div class="card-head">
+          <h2 class="card-title">Học phí &amp; Công nợ</h2>
+        </div>
+
+        <div id="finance-warning" class="notice notice-warning hidden" role="alert">
+          <strong class="notice-title">Chưa lấy được thông tin học phí</strong>
+          <p id="finance-warning-message" class="notice-body">
+            Dịch vụ Tài chính tạm thời không phản hồi. Thông tin học vụ vẫn hiển thị bình thường.
+          </p>
+        </div>
+
+        <div id="finance-content" class="finance-content">
+          <div class="summary-grid">
+            <div class="stat-card">
+              <span class="stat-label">Tổng phải đóng</span>
+              <strong id="fin-total" class="stat-value">0 đ</strong>
+            </div>
+            <div class="stat-card stat-paid">
+              <span class="stat-label">Đã đóng</span>
+              <strong id="fin-paid" class="stat-value">0 đ</strong>
+            </div>
+            <div class="stat-card stat-debt">
+              <span class="stat-label">Còn nợ</span>
+              <strong id="fin-debt" class="stat-value">0 đ</strong>
+            </div>
+          </div>
+
+          <div id="fin-table-wrapper" class="table-scroll">
+            <table class="tuition-table">
+              <thead>
+                <tr>
+                  <th>Học kỳ</th>
+                  <th>Khoản thu</th>
+                  <th class="num">Phải đóng</th>
+                  <th class="num">Đã đóng</th>
+                  <th>Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody id="fin-items-body"></tbody>
+            </table>
+          </div>
+
+          <p id="fin-empty-msg" class="empty-inline hidden">
+            Sinh viên chưa có khoản học phí nào phát sinh.
+          </p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
