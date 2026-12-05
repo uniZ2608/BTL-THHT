@@ -209,3 +209,7 @@ Dùng class `.hidden` (`display: none !important;`) để bật/tắt trạng th
 - **Cấu trúc JSON lỗi thống nhất:** `{"service": "finance", "error": "...", "message": "..."}` với HTTP `400` (`INVALID_STUDENT_ID`), `404` hoặc `200` rỗng (tùy quy ước với A cho trường hợp chưa có khoản thu) và `500` (`INTERNAL_SERVER_ERROR`).
 - **5 cột bảng chi tiết học phí trên UI:** `Học kỳ`, `Khoản thu`, `Phải đóng`, `Đã đóng`, `Trạng thái` (nếu Finance trả tên trường khác, báo cho A để map đúng khi render `#fin-items-body`).
 - **Gộp Postman Collection:** Import file `tests/academic_api.postman_collection.json` (biến `base_url = http://127.0.0.1:8001`) vào folder Academic trong collection tổng của cả 3 dịch vụ.
+
+---
+
+Hướng dẫn phần Portal, hợp đồng Finance tạm thời và sơ đồ tích hợp: [docs/report_member_A.md](docs/report_member_A.md).
