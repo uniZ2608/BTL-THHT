@@ -16,4 +16,5 @@ __pycache__/
 .DS_Store
 Thumbs.db
 *.log
+portal_service/integration_log.db*
 

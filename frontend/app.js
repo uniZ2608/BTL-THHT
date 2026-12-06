@@ -73,6 +73,7 @@
       show("error-box", true);
     } finally {
       if (requestNumber === latestRequest) show("loading-box", false);
+      if (typeof window !== "undefined") window.dispatchEvent(new Event("portal-search-complete"));
     }
   });
 })();
