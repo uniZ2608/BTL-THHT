@@ -1,0 +1,101 @@
+{
+  "info": {
+    "name": "BTL THHT - Chủ đề 04 (Portal + Academic + Finance)",
+    "description": "Bộ sưu tập kiểm thử tích hợp cho cả 3 dịch vụ: Portal (8000), Academic (8001), Finance (8002).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "portal_url", "value": "http://127.0.0.1:8000" },
+    { "key": "academic_url", "value": "http://127.0.0.1:8001" },
+    { "key": "finance_url", "value": "http://127.0.0.1:8002" }
+  ],
+  "item": [
+    {
+      "name": "1. Academic API (Port 8001)",
+      "item": [
+        {
+          "name": "AC-01: Health Check",
+          "request": { "method": "GET", "url": "{{academic_url}}/health" }
+        },
+        {
+          "name": "AC-02: Tra cứu sinh viên hợp lệ (200 OK)",
+          "request": { "method": "GET", "url": "{{academic_url}}/api/students/B24DCCC001" }
+        },
+        {
+          "name": "AC-03: Mã sinh viên sai định dạng (400 Bad Request)",
+          "request": { "method": "GET", "url": "{{academic_url}}/api/students/B24@001" }
+        },
+        {
+          "name": "AC-04: Không tìm thấy sinh viên (404 Not Found)",
+          "request": { "method": "GET", "url": "{{academic_url}}/api/students/B24DCCC999" }
+        }
+      ]
+    },
+    {
+      "name": "2. Finance API (Port 8002)",
+      "item": [
+        {
+          "name": "FN-01: Health Check",
+          "request": { "method": "GET", "url": "{{finance_url}}/health" }
+        },
+        {
+          "name": "FN-02: Sinh viên đã đóng đủ học phí (B24DCCC001 - 200 OK)",
+          "request": { "method": "GET", "url": "{{finance_url}}/api/students/B24DCCC001/tuition" }
+        },
+        {
+          "name": "FN-03: Sinh viên đóng một phần học phí (B24DCCC002 - 200 OK)",
+          "request": { "method": "GET", "url": "{{finance_url}}/api/students/B24DCCC002/tuition" }
+        },
+        {
+          "name": "FN-04: Sinh viên chưa đóng học phí (B24DCCC003 - 200 OK)",
+          "request": { "method": "GET", "url": "{{finance_url}}/api/students/B24DCCC003/tuition" }
+        },
+        {
+          "name": "FN-05: Sinh viên không có khoản học phí (B24DCCC004 - 200 OK Empty)",
+          "request": { "method": "GET", "url": "{{finance_url}}/api/students/B24DCCC004/tuition" }
+        },
+        {
+          "name": "FN-06: Mã sinh viên sai định dạng (400 Bad Request)",
+          "request": { "method": "GET", "url": "{{finance_url}}/api/students/B24@001/tuition" }
+        },
+        {
+          "name": "FN-07: Sinh viên không tồn tại (404 Not Found)",
+          "request": { "method": "GET", "url": "{{finance_url}}/api/students/B24DCCC999/tuition" }
+        }
+      ]
+    },
+    {
+      "name": "3. Portal Aggregation API (Port 8000)",
+      "item": [
+        {
+          "name": "PT-01: Tổng hợp thành công - Đóng đủ (B24DCCC001 - 200 OK)",
+          "request": { "method": "GET", "url": "{{portal_url}}/api/student-overview/B24DCCC001" }
+        },
+        {
+          "name": "PT-02: Tổng hợp thành công - Đóng một phần (B24DCCC002 - 200 OK)",
+          "request": { "method": "GET", "url": "{{portal_url}}/api/student-overview/B24DCCC002" }
+        },
+        {
+          "name": "PT-03: Tổng hợp thành công - Chưa đóng (B24DCCC003 - 200 OK)",
+          "request": { "method": "GET", "url": "{{portal_url}}/api/student-overview/B24DCCC003" }
+        },
+        {
+          "name": "PT-04: Tổng hợp thành công - Không có học phí (B24DCCC004 - 200 OK)",
+          "request": { "method": "GET", "url": "{{portal_url}}/api/student-overview/B24DCCC004" }
+        },
+        {
+          "name": "PT-05: Mã sinh viên sai định dạng (400 Bad Request)",
+          "request": { "method": "GET", "url": "{{portal_url}}/api/student-overview/B24@001" }
+        },
+        {
+          "name": "PT-06: Không tìm thấy sinh viên (404 Not Found)",
+          "request": { "method": "GET", "url": "{{portal_url}}/api/student-overview/B24DCCC999" }
+        },
+        {
+          "name": "PT-07: Thử lỗi khi tắt Finance 8002 (200 OK + finance_status unavailable)",
+          "request": { "method": "GET", "url": "{{portal_url}}/api/student-overview/B24DCCC001" }
+        }
+      ]
+    }
+  ]
+}
